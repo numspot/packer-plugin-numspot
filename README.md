@@ -1,93 +1,310 @@
-# numspot-plugin-packer
+# Numspot Packer Plugin
 
+A Packer plugin for building machine images on Numspot cloud platform.
 
+## Overview
 
-## Getting started
+This plugin enables building Numspot Images from source images using Packer. It uses the Numspot REST API with OAuth2 authentication.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Quick Links
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- [Configuration Reference](./docs/configuration.md)
+- [Troubleshooting Guide](./docs/troubleshooting.md)
+- [ADR-0001: Design Document](./adr/0001-packer-plugin-numspot.md)
+- [API Mapping Reference](./API_MAPPING.md)
 
-## Add your files
+## Project Status
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+| Phase | Status |
+|-------|--------|
+| Phase 1: SDK Generation | ✅ Complete |
+| Phase 2: Plugin Adaptation | ✅ Complete |
+| Phase 3: HCL Generation | ✅ Complete |
+| Phase 4: Testing & Documentation | ✅ Complete |
 
-```
-cd existing_repo
-git remote add origin https://gitlab.tooling.cloudgouv-eu-west-1.numspot.internal/cloud-compute/numspot-plugin-packer.git
-git branch -M main
-git push -uf origin main
-```
+## Prerequisites
 
-## Integrate with your tools
+Before using this plugin, ensure the following:
 
-- [ ] [Set up project integrations](https://gitlab.tooling.cloudgouv-eu-west-1.numspot.internal/cloud-compute/numspot-plugin-packer/-/settings/integrations)
+### 1. Numspot Account & Credentials
 
-## Collaborate with your team
+- OAuth2 credentials (`client_id`, `client_secret`) from Numspot console
+- Space ID where resources will be created
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### 2. Network Infrastructure
 
-## Test and Deploy
+The following must exist before running Packer:
 
-Use the built-in continuous integration in GitLab.
+| Resource | Requirement |
+|----------|-------------|
+| **VPC** | Must exist with Internet Gateway attached |
+| **Subnet** | At least one subnet in the VPC |
+| **Route Table** | Route `0.0.0.0/0` → Internet Gateway (for public IP access) |
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+> **Note:** The plugin auto-discovers a subnet if only one exists. If multiple subnets exist, specify `subnet_id` or use `subnet_filter`.
 
-***
+### 3. Required Permissions
 
-# Editing this README
+The service account needs **`compute.all`** permission on the specified space.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+This single permission grants access to all operations needed:
+- VM lifecycle (create, stop, delete)
+- Image lifecycle (create, read, delete)
+- Network (subnets, security groups, public IPs)
+- Tags and keypairs
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### From Source
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+```bash
+git clone <repository-url>
+cd numspot-plugin-packer
+go build -o packer-plugin-numspot
+packer plugins install github.com/numspot/numspot ./packer-plugin-numspot
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Using `packer init`
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+```hcl
+packer {
+  required_plugins {
+    numspot = {
+      version = ">= 0.1.0"
+      source  = "github.com/numspot/numspot"
+    }
+  }
+}
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Then run:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+```bash
+packer init .
+```
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Configuration
+
+### Required Parameters
+
+| Parameter | Environment Variable | Description | Example |
+|-----------|---------------------|-------------|---------|
+| `client_id` | `NUMSPOT_CLIENT_ID` | OAuth2 client ID (UUID) | `<your-client-id>` |
+| `client_secret` | `NUMSPOT_CLIENT_SECRET` | OAuth2 client secret | (sensitive) |
+| `space_id` | `NUMSPOT_SPACE_ID` | Numspot space ID (UUID) | `<your-space-id>` |
+
+> **Note:** The API endpoint is automatically constructed from the region. Default: `https://api.preprod.{region}.numspot.com`.
+
+### Optional Parameters
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `region` | `eu-west-2` | Numspot region |
+| `skip_create_image` | `false` | Skip image creation |
+| `disable_stop_vm` | `false` | Don't stop VM before image creation |
+| `associate_public_ip_address` | `true` | Associate public IP to VM |
+
+For all parameters, see the [Configuration Reference](./docs/configuration.md).
+
+## Example Usage
+
+```hcl
+packer {
+  required_plugins {
+    numspot = {
+      version = ">= 0.1.0"
+      source  = "github.com/numspot/numspot"
+    }
+  }
+}
+
+variable "client_secret" {
+  type        = string
+  sensitive   = true
+  description = "Numspot OAuth2 client secret"
+}
+
+source "numspot-bsu" "example" {
+  # Authentication
+  client_id     = "<your-client-id>"
+  client_secret = var.client_secret
+  
+  # Space (region defaults to eu-west-2)
+  space_id = "<your-space-id>"
+  
+  # Source image (Rancher Debian 10)
+  source_image = "ami-52b3214f"
+  
+  # Resulting image
+  image_name = "my-app-${timestamp()}"
+  
+  # VM configuration
+  vm_type = "ns-eco7-2c2r"
+  
+  # Network (optional - auto-discovered if not specified)
+  subnet_id = "<your-subnet-id>"
+  
+  # SSH configuration
+  ssh_username = "outscale"  # For Rancher/Outscale images
+  
+  # Tags
+  tags = {
+    Name        = "my-app"
+    Environment = "production"
+  }
+}
+
+build {
+  sources = ["source.numspot-bsu.example"]
+  
+  provisioner "shell" {
+    inline = [
+      "sudo apt-get update",
+      "sudo apt-get install -y nginx"
+    ]
+  }
+}
+```
+
+Or use environment variables:
+
+```bash
+export NUMSPOT_CLIENT_ID="<your-client-id>"
+export NUMSPOT_CLIENT_SECRET="<your-client-secret>"
+export NUMSPOT_SPACE_ID="<your-space-id>"
+# NUMSPOT_REGION is optional (defaults to eu-west-2)
+
+packer build template.pkr.hcl
+```
+
+## Builder: `numspot-bsu`
+
+The BSU (Block Storage Unit) builder creates images from existing source images.
+
+### Workflow
+
+1. **Find source image** by ID or filter
+2. **Create temporary keypair** for SSH access
+3. **Launch VM** from source image
+4. **Provision VM** using configured provisioners
+5. **Stop VM** (unless `disable_stop_vm = true`)
+6. **Create image** from VM
+7. **Clean up** VM, keypair, security group
+
+### Required Configuration
+
+- `source_image` - ID of the source image (or use `source_image_filter`)
+- `image_name` - Name for the resulting image
+- `vm_type` - VM type to use during build
+
+### Network Requirements
+
+For `associate_public_ip_address = true` (default):
+
+1. **Internet Gateway** attached to VPC
+2. **Route table** with `0.0.0.0/0` → IGW
+3. **Security Group** created automatically (allows SSH port 22)
+4. **Subnet** - auto-discovered if not specified, or set explicitly:
+
+```hcl
+subnet_id = "<your-subnet-id>"
+```
+
+### VM Types
+
+Use Numspot VM types (e.g., `ns-eco7-2c2r`, `ns-eco7-4c4r`).
+
+> **Warning:** Do NOT use Outscale VM types (e.g., `tinav5.c1r1p1`). They are accepted by the API but will fail on Numspot.
+
+For the complete list of available VM types, see: [Numspot VM Types Documentation](https://docs.numspot.com/docs/compute/vms/types)
+
+### SSH Username
+
+The SSH username depends on the source image:
+
+| Image Type | Username |
+|------------|----------|
+| Rancher/Outscale images | `outscale` |
+| Ubuntu images | `ubuntu` |
+| Debian images | `debian` |
+| CentOS images | `centos` |
+
+Check the source image documentation for the correct username.
+
+## Authentication
+
+The plugin uses OAuth2 client credentials flow:
+
+1. Client sends `client_id` and `client_secret` to token endpoint
+2. Receives `access_token` valid for 1 hour
+3. Token is automatically refreshed when needed
+
+Token endpoint: `POST https://api.preprod.{region}.numspot.com/iam/token`
+
+## SDK Architecture
+
+The plugin uses a generated SDK from the Numspot OpenAPI spec:
+
+```
+numspot/
+├── client.go       # OAuth2 client with token management
+├── helpers.go      # Wait helpers for async operations
+├── api.gen.go      # Generated REST API client
+└── types.gen.go    # Generated type definitions
+```
+
+## Development
+
+### Prerequisites
+
+- Go 1.22+
+- Packer SDK v0.6+
+- oapi-codegen v2 (for SDK regeneration)
+
+### Building
+
+```bash
+make build
+```
+
+### Testing
+
+```bash
+# Unit tests
+make test
+
+# Integration tests (requires credentials)
+source .env
+make test-integration
+```
+
+### Linting
+
+```bash
+make lint
+```
+
+### Regenerating SDK
+
+```bash
+oapi-codegen -generate types -package numspot \
+  ~/Numspot/eclused-compute/eclused-compute/api/bundled-eclused-compute.yaml > numspot/types.gen.go
+
+oapi-codegen -generate client -package numspot \
+  ~/Numspot/eclused-compute/eclused-compute/api/bundled-eclused-compute.yaml > numspot/api.gen.go
+```
+
+## Troubleshooting
+
+See the [Troubleshooting Guide](./docs/troubleshooting.md) for common issues and solutions.
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+[License information]
+
+## References
+
+- [Outscale Packer Plugin](https://github.com/outscale/packer-plugin-outscale) (original implementation)
+- [Numspot Terraform Provider](https://github.com/numspot/terraform-provider-numspot)
+- [Packer Plugin SDK](https://github.com/hashicorp/packer-plugin-sdk)
+- [oapi-codegen](https://github.com/deepmap/oapi-codegen)

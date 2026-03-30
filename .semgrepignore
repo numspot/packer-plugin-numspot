@@ -1,0 +1,8 @@
+# Semgrep ignore file - exclude files from SAST scanning
+
+# Generated code (should not be scanned)
+numspot/api.gen.go
+numspot/types.gen.go
+
+# Test fixtures
+examples/
