@@ -16,6 +16,7 @@ go.work
 
 # Packer
 .packer.d/
+packer-plugin-numspot
 
 # Credentials - NEVER COMMIT THESE
 .env

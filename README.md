@@ -132,8 +132,8 @@ source "numspot-bsu" "example" {
   # Space (region defaults to eu-west-2)
   space_id = "<your-space-id>"
   
-  # Source image (Rancher Debian 10)
-  source_image = "ami-52b3214f"
+  # Source image (Debian 13 Trixie)
+  source_image = "ami-54a37c4a"
   
   # Resulting image
   image_name = "my-app-${timestamp()}"
@@ -214,7 +214,7 @@ subnet_id = "<your-subnet-id>"
 
 Use Numspot VM types (e.g., `ns-eco7-2c2r`, `ns-eco7-4c4r`).
 
-> **Warning:** Do NOT use Outscale VM types (e.g., `tinav5.c1r1p1`). They are accepted by the API but will fail on Numspot.
+> **Warning:** Do NOT use Outscale VM types (e.g., `tinav5.c1r1p1`).
 
 For the complete list of available VM types, see: [Numspot VM Types Documentation](https://docs.numspot.com/docs/compute/vms/types)
 
@@ -224,7 +224,6 @@ The SSH username depends on the source image:
 
 | Image Type | Username |
 |------------|----------|
-| Rancher/Outscale images | `outscale` |
 | Ubuntu images | `ubuntu` |
 | Debian images | `debian` |
 | CentOS images | `centos` |

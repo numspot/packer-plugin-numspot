@@ -349,7 +349,7 @@ source "numspot-bsu" "ubuntu" {
   client_secret = var.client_secret
   space_id      = var.space_id
   
-  source_image = "ami-52b3214f"
+  source_image = "ami-54a37c4a"
   
   image_name        = "my-app-${timestamp()}"
   image_description = "Custom application image"
