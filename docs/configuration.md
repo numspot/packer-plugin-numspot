@@ -31,7 +31,7 @@ These parameters must be provided either in the Packer template or via environme
 |-----------|---------------------|------|---------|-------------|
 | `region` | `NUMSPOT_REGION` | string | `eu-west-2` | Numspot region |
 
-> **Note:** The API endpoint is automatically constructed as `https://api.preprod.{region}.numspot.com`.
+> **Note:** The API endpoint is automatically constructed as `https://api.{region}.numspot.com`.
 
 ### Example
 

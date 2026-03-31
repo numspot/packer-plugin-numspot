@@ -93,7 +93,7 @@ packer init .
 | `client_secret` | `NUMSPOT_CLIENT_SECRET` | OAuth2 client secret | (sensitive) |
 | `space_id` | `NUMSPOT_SPACE_ID` | Numspot space ID (UUID) | `<your-space-id>` |
 
-> **Note:** The API endpoint is automatically constructed from the region. Default: `https://api.preprod.{region}.numspot.com`.
+> **Note:** The API endpoint is automatically constructed from the region. Default: `https://api.{region}.numspot.com`.
 
 ### Optional Parameters
 
@@ -238,7 +238,7 @@ The plugin uses OAuth2 client credentials flow:
 2. Receives `access_token` valid for 1 hour
 3. Token is automatically refreshed when needed
 
-Token endpoint: `POST https://api.preprod.{region}.numspot.com/iam/token`
+Token endpoint: `POST https://api.{region}.numspot.com/iam/token`
 
 ## SDK Architecture
 

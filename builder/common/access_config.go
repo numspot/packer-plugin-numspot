@@ -25,7 +25,7 @@ type AccessConfig struct {
 }
 
 func buildHostFromRegion(region string) string {
-	return fmt.Sprintf("https://api.preprod.%s.numspot.com", region)
+	return fmt.Sprintf("https://api.%s.numspot.com", region)
 }
 
 func getValueFromEnvVariables(envVariables []string) (string, bool) {
