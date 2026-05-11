@@ -79,7 +79,7 @@ gemnasium-dependency_scanning:
 push_to_github:
   stage: deploy
   image:
-    name: alpine/git
+    name: alpine/git:2.52.0
     entrypoint: [""]
   before_script:
     - which ssh-agent || ( apk add openssh-client )
