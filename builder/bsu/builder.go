@@ -22,6 +22,14 @@ import (
 // BuilderID is the unique identifier for the BSU builder.
 const BuilderID = "numspot.bsu"
 
+const (
+	keyImageDescription = "image_description"
+	keyRunTags          = "run_tags"
+	keyRunVolumeTags    = "run_volume_tags"
+	keySnapshotTags     = "snapshot_tags"
+	keyTags             = "tags"
+)
+
 var (
 	errMissingRootDeviceName = errors.New(
 		"missing root_device_name for image_block_device_mappings",
@@ -69,11 +77,11 @@ func (b *Builder) Prepare(raws ...interface{}) (warnings, deprecated []string, e
 		InterpolateContext: &b.config.ctx,
 		InterpolateFilter: &interpolate.RenderFilter{
 			Exclude: []string{
-				"image_description",
-				"run_tags",
-				"run_volume_tags",
-				"snapshot_tags",
-				"tags",
+				keyImageDescription,
+				keyRunTags,
+				keyRunVolumeTags,
+				keySnapshotTags,
+				keyTags,
 			},
 		},
 	}, raws...)
