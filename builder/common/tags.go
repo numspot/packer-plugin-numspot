@@ -46,6 +46,6 @@ func (t TagMap) ToNumspotTags(
 // Report logs all tags to the UI.
 func (t TagMap) Report(ui packersdk.Ui) {
 	for key, value := range t {
-		ui.Message(fmt.Sprintf("Adding tag: %q: %q", key, value))
+		ui.Say(fmt.Sprintf("Adding tag: %q: %q", key, value))
 	}
 }

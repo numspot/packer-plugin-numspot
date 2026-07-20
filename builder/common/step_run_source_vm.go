@@ -209,7 +209,7 @@ func (s *StepRunSourceVm) Run(
 
 	s.vmId = vmId
 
-	ui.Message(fmt.Sprintf("VM Id: %s", vmId))
+	ui.Say(fmt.Sprintf("VM Id: %s", vmId))
 	ui.Say(fmt.Sprintf("Waiting for VM (%s) to become ready...", vmId))
 
 	if err := numspot.WaitUntilVMRunning(ctx, apiClient, spaceId, vmId); err != nil {
@@ -286,7 +286,7 @@ func (s *StepRunSourceVm) Run(
 				eip := (*eipResp.JSON200.Items)[0]
 				if eip.PublicIp != nil && *eip.PublicIp != "" {
 					vmResult.PublicIp = eip.PublicIp
-					ui.Message(fmt.Sprintf("Public IP assigned: %s", *vmResult.PublicIp))
+					ui.Say(fmt.Sprintf("Public IP assigned: %s", *vmResult.PublicIp))
 					break
 				}
 			}
@@ -296,10 +296,10 @@ func (s *StepRunSourceVm) Run(
 
 	if s.Debug {
 		if vmResult.PublicDnsName != nil {
-			ui.Message(fmt.Sprintf("Public DNS: %s", *vmResult.PublicDnsName))
+			ui.Say(fmt.Sprintf("Public DNS: %s", *vmResult.PublicDnsName))
 		}
 		if vmResult.PublicIp != nil {
-			ui.Message(fmt.Sprintf("Public IP: %s", *vmResult.PublicIp))
+			ui.Say(fmt.Sprintf("Public IP: %s", *vmResult.PublicIp))
 		}
 	}
 

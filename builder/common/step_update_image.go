@@ -72,7 +72,7 @@ func (s *StepUpdateImageAttributes) Run(
 
 	for _, imageID := range images {
 		ui.Say(fmt.Sprintf("Updating attributes on Image (%s)...", imageID))
-		ui.Message(fmt.Sprintf("Updating: %s", imageID))
+		ui.Say(fmt.Sprintf("Updating: %s", imageID))
 
 		updateReq := numspot.UpdateImage{
 			AccessCreation: numspot.AccessCreation{

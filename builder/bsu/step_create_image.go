@@ -127,7 +127,7 @@ func (s *stepCreateImage) Run(
 
 	image := resp.JSON201
 
-	ui.Message(fmt.Sprintf("Image: %s", *image.Id))
+	ui.Say(fmt.Sprintf("Image: %s", *image.Id))
 	images := make(map[string]string)
 	images[s.RawRegion] = *image.Id
 	state.Put("images", images)
