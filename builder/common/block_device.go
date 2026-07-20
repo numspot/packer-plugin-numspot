@@ -3,7 +3,7 @@ package common
 import (
 	"fmt"
 
-	"github.com/aws/aws-sdk-go/aws"
+	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/hashicorp/packer-plugin-sdk/template/interpolate"
 
 	"github.com/numspot/numspot-plugin-packer/numspot"
