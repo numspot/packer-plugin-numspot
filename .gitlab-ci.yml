@@ -2,6 +2,7 @@ stages:
   - test
   - quality
   - deploy
+  - maintenance
 
 
 include:
@@ -26,6 +27,9 @@ include:
   - project: "platform-software-factory/ci-templates"
     ref: "jobs/kics@0.4.0"
     file: "jobs/kics/template.yml"
+  - project: "platform-software-factory/ci-templates"
+    ref: "jobs/renovate@0.1.8"
+    file: "jobs/renovate/renovate.yml"
 
 
 semgrep-sast:
@@ -76,6 +80,10 @@ gemnasium-dependency_scanning:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_COMMIT_TAG
 
+renovate:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULED_JOB == "renovate"'
+
 push_to_github:
   stage: deploy
   image:
@@ -86,7 +94,10 @@ push_to_github:
     - eval $(ssh-agent -s)
     - echo "$GITHUB_DEPLOY_KEY" | base64 -d | ssh-add -
     - mkdir -p ~/.ssh
-    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+    - echo -e "Host *
+	StrictHostKeyChecking no
+
+" > ~/.ssh/config
   script:
     - git config http.sslVerify false
     - git config --global user.email "$GITLAB_USER_EMAIL"
