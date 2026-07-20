@@ -4,6 +4,7 @@ stages:
   - deploy
   - maintenance
 
+
 include:
   - project: "platform-software-factory/ci-templates"
     ref: "jobs/go_verify@0.17.0"
@@ -93,10 +94,7 @@ push_to_github:
     - eval $(ssh-agent -s)
     - echo "$GITHUB_DEPLOY_KEY" | base64 -d | ssh-add -
     - mkdir -p ~/.ssh
-    - echo -e "Host *
-	StrictHostKeyChecking no
-
-" > ~/.ssh/config
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
   script:
     - git config http.sslVerify false
     - git config --global user.email "$GITLAB_USER_EMAIL"
