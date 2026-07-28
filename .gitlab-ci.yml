@@ -22,13 +22,13 @@ include:
     ref: "jobs/dependency-scanning@1.0.1"
     file: "jobs/dependency-scanning/template.yml"
   - project: "platform-software-factory/ci-templates"
-    ref: "jobs/sast-semgrep@0.3.0"
+    ref: "jobs/sast-semgrep@0.4.0"
     file: "jobs/sast-semgrep/template.yml"
   - project: "platform-software-factory/ci-templates"
     ref: "jobs/kics@0.4.0"
     file: "jobs/kics/template.yml"
   - project: "platform-software-factory/ci-templates"
-    ref: "jobs/renovate@0.1.8"
+    ref: "jobs/renovate@0.2.0"
     file: "jobs/renovate/renovate.yml"
 
 
