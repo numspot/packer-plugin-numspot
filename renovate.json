@@ -3,7 +3,7 @@
   "packageRules": [
     {
       "matchManagers": ["gitlabci", "gitlabci-include"],
-      "commitMessagePrefix": "ci"
+      "commitMessagePrefix": "ci:"
     }
   ]
 }
