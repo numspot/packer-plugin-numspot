@@ -28,7 +28,7 @@ include:
     ref: "jobs/kics@0.4.0"
     file: "jobs/kics/template.yml"
   - project: "platform-software-factory/ci-templates"
-    ref: "jobs/renovate@0.2.0"
+    ref: "jobs/renovate@0.4.0"
     file: "jobs/renovate/renovate.yml"
 
 
