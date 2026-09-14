@@ -63,7 +63,7 @@ func setBsuToCreate(blockDevice *BlockDevice) *numspot.BsuToCreate {
 	if volSize := int(blockDevice.VolumeSize); volSize > 0 {
 		bsu.VolumeSize = &volSize
 	}
-	if blockDevice.VolumeType == "io1" {
+	if blockDevice.VolumeType == VolumeTypeIo1 {
 		bsu.Iops = &blockDevice.IOPS
 	}
 	if snapID := blockDevice.SnapshotID; snapID != "" {

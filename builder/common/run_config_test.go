@@ -9,13 +9,18 @@ import (
 	"github.com/hashicorp/packer-plugin-sdk/template/config"
 )
 
+const (
+	testSSHUsername = "foo"
+	testUserData    = "foo"
+)
+
 func testConfig() *RunConfig {
 	return &RunConfig{
 		SourceImage: "abcd",
 		VmType:      "m1.small",
 		Comm: communicator.Config{
 			SSH: communicator.SSH{
-				SSHUsername: "foo",
+				SSHUsername: testSSHUsername,
 			},
 		},
 	}
@@ -142,7 +147,7 @@ func TestRunConfigPrepare_UserData(t *testing.T) {
 	defer func() { _ = os.Remove(tf.Name()) }()
 	defer func() { _ = tf.Close() }()
 
-	c.UserData = "foo"
+	c.UserData = testUserData
 	c.UserDataFile = tf.Name()
 	if err := c.Prepare(nil); len(err) != 1 {
 		t.Fatalf("Should error if user_data string and user_data_file have both been specified")

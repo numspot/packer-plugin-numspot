@@ -33,12 +33,14 @@ func testState() multistep.StateBag {
 	return state
 }
 
+const testBuildRegion = "foo"
+
 func TestInterpolateBuildInfo_extractBuildInfo_noSourceImage(t *testing.T) {
 	state := testState()
-	buildInfo := extractBuildInfo("foo", state)
+	buildInfo := extractBuildInfo(testBuildRegion, state)
 
 	expected := BuildInfoTemplate{
-		BuildRegion: "foo",
+		BuildRegion: testBuildRegion,
 	}
 	if !reflect.DeepEqual(*buildInfo, expected) {
 		t.Fatalf("Unexpected BuildInfoTemplate: expected %#v got %#v\n", expected, *buildInfo)
@@ -48,10 +50,10 @@ func TestInterpolateBuildInfo_extractBuildInfo_noSourceImage(t *testing.T) {
 func TestInterpolateBuildInfo_extractBuildInfo_withSourceImage(t *testing.T) {
 	state := testState()
 	state.Put("source_image", testImage())
-	buildInfo := extractBuildInfo("foo", state)
+	buildInfo := extractBuildInfo(testBuildRegion, state)
 
 	expected := BuildInfoTemplate{
-		BuildRegion:     "foo",
+		BuildRegion:     testBuildRegion,
 		SourceImage:     "ami-abcd1234",
 		SourceImageName: "ami_test_name",
 		SourceImageTags: map[string]string{
