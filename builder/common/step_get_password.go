@@ -183,7 +183,9 @@ func decryptPasswordDataWithPrivateKey(passwordData string, pemBytes []byte) (st
 		return "", fmt.Errorf("parsing private key: %w", err)
 	}
 
-	// We cannot change the encryption method used by the cloud API.
+	// We cannot change the encryption method used by the cloud API:
+	// GetPassword returns the password encrypted with PKCS #1 v1.5.
+	//nolint:staticcheck // SA1019: PKCS#1 v1.5 is dictated by the Outscale GetPassword API, not a free choice.
 	out, err := rsa.DecryptPKCS1v15(nil, key, encryptedPasswd)
 	if err != nil {
 		return "", fmt.Errorf("decrypting password: %w", err)
