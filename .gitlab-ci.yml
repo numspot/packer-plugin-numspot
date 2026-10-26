@@ -7,13 +7,13 @@ stages:
 
 include:
   - project: "platform-software-factory/ci-templates"
-    ref: "jobs/go_verify@0.18.0"
+    ref: "jobs/go_verify@0.19.0"
     file: "jobs/go_verify/go_verify.yml"
   - project: "platform-software-factory/ci-templates"
     ref: "jobs/go_lint@1.14.0"
     file: "jobs/go_lint/go_lint.yml"
   - project: "platform-software-factory/ci-templates"
-    ref: "jobs/go_unit-tests@0.22.0"
+    ref: "jobs/go_unit-tests@0.23.0"
     file: "jobs/go_unit-tests/go_unit-tests.yml"
   - project: "platform-software-factory/ci-templates"
     ref: "jobs/secret-detection@0.3.0"
@@ -28,7 +28,7 @@ include:
     ref: "jobs/kics@0.4.0"
     file: "jobs/kics/template.yml"
   - project: "platform-software-factory/ci-templates"
-    ref: "jobs/renovate@0.4.0"
+    ref: "jobs/renovate@0.8.0"
     file: "jobs/renovate/renovate.yml"
 
 
