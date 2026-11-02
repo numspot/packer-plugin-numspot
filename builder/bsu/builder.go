@@ -101,7 +101,7 @@ func (b *Builder) Prepare(raws ...interface{}) (warnings, deprecated []string, e
 	errs = packersdk.MultiErrorAppend(errs, b.config.RunConfig.Prepare(&b.config.ctx)...)
 
 	if errs != nil && len(errs.Errors) > 0 {
-		return nil, nil, errs
+		return nil, nil, fmt.Errorf("preparing BSU builder config: %w", errs)
 	}
 
 	return nil, nil, nil

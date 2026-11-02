@@ -10,7 +10,7 @@ include:
     ref: "jobs/go_verify@0.19.0"
     file: "jobs/go_verify/go_verify.yml"
   - project: "platform-software-factory/ci-templates"
-    ref: "jobs/go_lint@1.14.0"
+    ref: "jobs/go_lint@1.15.0"
     file: "jobs/go_lint/go_lint.yml"
   - project: "platform-software-factory/ci-templates"
     ref: "jobs/go_unit-tests@0.23.0"
