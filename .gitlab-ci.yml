@@ -101,7 +101,7 @@ renovate:
 push_to_github:
   stage: deploy
   image:
-    name: alpine/git:v2.54.0
+    name: alpine/git:v2.54.1
     entrypoint: [""]
   before_script:
     - which ssh-agent || ( apk add openssh-client )
