@@ -63,7 +63,7 @@ func (s *StepSourceImageInfo) Run(
 		return multistep.ActionHalt
 	}
 
-	ui.Message(fmt.Sprintf("Found Image Id: %s", *image.Id))
+	ui.Say(fmt.Sprintf("Found Image Id: %s", *image.Id))
 
 	state.Put("source_image", *image)
 	return multistep.ActionContinue

@@ -55,7 +55,7 @@ func (s *StepGetPassword) Run(
 	waitDone := make(chan bool, 1)
 	go func() {
 		ui.Say("Waiting for auto-generated password for vm...")
-		ui.Message(
+		ui.Say(
 			"It is normal for this process to take up to 15 minutes,\n" +
 				"but it usually takes around 5. Please wait.")
 		password, err = s.waitForPassword(ctx, state, cancel)
@@ -73,7 +73,7 @@ WaitLoop:
 				return multistep.ActionHalt
 			}
 
-			ui.Message(" \nPassword retrieved!")
+			ui.Say(" \nPassword retrieved!")
 			s.Comm.WinRMPassword = password
 			break WaitLoop
 		case <-timeout:
@@ -92,7 +92,7 @@ WaitLoop:
 	}
 
 	if s.Debug {
-		ui.Message(fmt.Sprintf(
+		ui.Say(fmt.Sprintf(
 			"Password (since debug is enabled): %s", s.Comm.WinRMPassword))
 	}
 	packersdk.LogSecretFilter.Set(s.Comm.WinRMPassword)
@@ -183,7 +183,9 @@ func decryptPasswordDataWithPrivateKey(passwordData string, pemBytes []byte) (st
 		return "", fmt.Errorf("parsing private key: %w", err)
 	}
 
-	// We cannot change the encryption method used by the cloud API.
+	// We cannot change the encryption method used by the cloud API:
+	// GetPassword returns the password encrypted with PKCS #1 v1.5.
+	//nolint:staticcheck // SA1019: PKCS#1 v1.5 is dictated by the Outscale GetPassword API, not a free choice.
 	out, err := rsa.DecryptPKCS1v15(nil, key, encryptedPasswd)
 	if err != nil {
 		return "", fmt.Errorf("decrypting password: %w", err)

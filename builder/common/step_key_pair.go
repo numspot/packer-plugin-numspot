@@ -118,7 +118,7 @@ func (s *StepKeyPair) Run(
 	s.Comm.SSHPrivateKey = []byte(*resp.JSON201.PrivateKey)
 
 	if s.Debug {
-		ui.Message(fmt.Sprintf("Saving key for debug purposes: %s", s.DebugKeyPath))
+		ui.Say(fmt.Sprintf("Saving key for debug purposes: %s", s.DebugKeyPath))
 		f, err := os.Create(s.DebugKeyPath)
 		if err != nil {
 			state.Put("error", fmt.Errorf("error saving debug key: %w", err))

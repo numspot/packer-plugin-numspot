@@ -11,6 +11,13 @@ func ptrTo[T any](t T) *T {
 	return &t
 }
 
+const (
+	testDeviceName = "/dev/sdb"
+	testSnapshotID = "snap-1234"
+	testVolumeSize = 8
+	testIOPS       = 1000
+)
+
 func TestBlockDevice_LaunchDevices(t *testing.T) {
 	cases := []struct {
 		Config *BlockDevice
@@ -18,101 +25,101 @@ func TestBlockDevice_LaunchDevices(t *testing.T) {
 	}{
 		{
 			Config: &BlockDevice{
-				DeviceName:         "/dev/sdb",
-				SnapshotID:         "snap-1234",
-				VolumeType:         "standard",
-				VolumeSize:         8,
+				DeviceName:         testDeviceName,
+				SnapshotID:         testSnapshotID,
+				VolumeType:         VolumeTypeStandard,
+				VolumeSize:         testVolumeSize,
 				DeleteOnVMDeletion: true,
 			},
 
 			Result: numspot.BlockDeviceMappingVmCreation{
-				DeviceName: ptrTo("/dev/sdb"),
+				DeviceName: ptrTo(testDeviceName),
 				Bsu: &numspot.BsuToCreate{
-					SnapshotId:         ptrTo("snap-1234"),
-					VolumeType:         ptrTo("standard"),
-					VolumeSize:         ptrTo(8),
+					SnapshotId:         ptrTo(testSnapshotID),
+					VolumeType:         ptrTo(VolumeTypeStandard),
+					VolumeSize:         ptrTo(testVolumeSize),
 					DeleteOnVmDeletion: ptrTo(true),
 				},
 			},
 		},
 		{
 			Config: &BlockDevice{
-				DeviceName: "/dev/sdb",
-				VolumeSize: 8,
+				DeviceName: testDeviceName,
+				VolumeSize: testVolumeSize,
 			},
 
 			Result: numspot.BlockDeviceMappingVmCreation{
-				DeviceName: ptrTo("/dev/sdb"),
+				DeviceName: ptrTo(testDeviceName),
 				Bsu: &numspot.BsuToCreate{
-					VolumeSize:         ptrTo(8),
+					VolumeSize:         ptrTo(testVolumeSize),
 					DeleteOnVmDeletion: ptrTo(false),
 				},
 			},
 		},
 		{
 			Config: &BlockDevice{
-				DeviceName:         "/dev/sdb",
-				VolumeType:         "io1",
-				VolumeSize:         8,
+				DeviceName:         testDeviceName,
+				VolumeType:         VolumeTypeIo1,
+				VolumeSize:         testVolumeSize,
 				DeleteOnVMDeletion: true,
-				IOPS:               1000,
+				IOPS:               testIOPS,
 			},
 
 			Result: numspot.BlockDeviceMappingVmCreation{
-				DeviceName: ptrTo("/dev/sdb"),
+				DeviceName: ptrTo(testDeviceName),
 				Bsu: &numspot.BsuToCreate{
-					VolumeType:         ptrTo("io1"),
-					VolumeSize:         ptrTo(8),
+					VolumeType:         ptrTo(VolumeTypeIo1),
+					VolumeSize:         ptrTo(testVolumeSize),
 					DeleteOnVmDeletion: ptrTo(true),
-					Iops:               ptrTo(1000),
+					Iops:               ptrTo(testIOPS),
 				},
 			},
 		},
 		{
 			Config: &BlockDevice{
-				DeviceName:         "/dev/sdb",
-				VolumeType:         "gp2",
-				VolumeSize:         8,
+				DeviceName:         testDeviceName,
+				VolumeType:         VolumeTypeGp2,
+				VolumeSize:         testVolumeSize,
 				DeleteOnVMDeletion: true,
 			},
 
 			Result: numspot.BlockDeviceMappingVmCreation{
-				DeviceName: ptrTo("/dev/sdb"),
+				DeviceName: ptrTo(testDeviceName),
 				Bsu: &numspot.BsuToCreate{
-					VolumeType:         ptrTo("gp2"),
-					VolumeSize:         ptrTo(8),
-					DeleteOnVmDeletion: ptrTo(true),
-				},
-			},
-		},
-		{
-			Config: &BlockDevice{
-				DeviceName:         "/dev/sdb",
-				VolumeType:         "gp2",
-				VolumeSize:         8,
-				DeleteOnVMDeletion: true,
-			},
-
-			Result: numspot.BlockDeviceMappingVmCreation{
-				DeviceName: ptrTo("/dev/sdb"),
-				Bsu: &numspot.BsuToCreate{
-					VolumeType:         ptrTo("gp2"),
-					VolumeSize:         ptrTo(8),
+					VolumeType:         ptrTo(VolumeTypeGp2),
+					VolumeSize:         ptrTo(testVolumeSize),
 					DeleteOnVmDeletion: ptrTo(true),
 				},
 			},
 		},
 		{
 			Config: &BlockDevice{
-				DeviceName:         "/dev/sdb",
-				VolumeType:         "standard",
+				DeviceName:         testDeviceName,
+				VolumeType:         VolumeTypeGp2,
+				VolumeSize:         testVolumeSize,
 				DeleteOnVMDeletion: true,
 			},
 
 			Result: numspot.BlockDeviceMappingVmCreation{
-				DeviceName: ptrTo("/dev/sdb"),
+				DeviceName: ptrTo(testDeviceName),
 				Bsu: &numspot.BsuToCreate{
-					VolumeType:         ptrTo("standard"),
+					VolumeType:         ptrTo(VolumeTypeGp2),
+					VolumeSize:         ptrTo(testVolumeSize),
+					DeleteOnVmDeletion: ptrTo(true),
+				},
+			},
+		},
+		{
+			Config: &BlockDevice{
+				DeviceName:         testDeviceName,
+				VolumeType:         VolumeTypeStandard,
+				DeleteOnVMDeletion: true,
+			},
+
+			Result: numspot.BlockDeviceMappingVmCreation{
+				DeviceName: ptrTo(testDeviceName),
+				Bsu: &numspot.BsuToCreate{
+					VolumeType:         ptrTo(VolumeTypeStandard),
 					DeleteOnVmDeletion: ptrTo(true),
 				},
 			},
@@ -142,102 +149,102 @@ func TestBlockDevice_Image(t *testing.T) {
 	}{
 		{
 			Config: &BlockDevice{
-				DeviceName:         "/dev/sdb",
-				SnapshotID:         "snap-1234",
-				VolumeType:         "standard",
-				VolumeSize:         8,
+				DeviceName:         testDeviceName,
+				SnapshotID:         testSnapshotID,
+				VolumeType:         VolumeTypeStandard,
+				VolumeSize:         testVolumeSize,
 				DeleteOnVMDeletion: true,
 			},
 
 			Result: numspot.BlockDeviceMappingImage{
-				DeviceName: ptrTo("/dev/sdb"),
+				DeviceName: ptrTo(testDeviceName),
 				Bsu: &numspot.BsuToCreate{
-					SnapshotId:         ptrTo("snap-1234"),
-					VolumeType:         ptrTo("standard"),
-					VolumeSize:         ptrTo(8),
+					SnapshotId:         ptrTo(testSnapshotID),
+					VolumeType:         ptrTo(VolumeTypeStandard),
+					VolumeSize:         ptrTo(testVolumeSize),
 					DeleteOnVmDeletion: ptrTo(true),
 				},
 			},
 		},
 		{
 			Config: &BlockDevice{
-				DeviceName:         "/dev/sdb",
-				VolumeSize:         8,
+				DeviceName:         testDeviceName,
+				VolumeSize:         testVolumeSize,
 				DeleteOnVMDeletion: true,
 			},
 
 			Result: numspot.BlockDeviceMappingImage{
-				DeviceName: ptrTo("/dev/sdb"),
+				DeviceName: ptrTo(testDeviceName),
 				Bsu: &numspot.BsuToCreate{
-					VolumeSize:         ptrTo(8),
+					VolumeSize:         ptrTo(testVolumeSize),
 					DeleteOnVmDeletion: ptrTo(true),
 				},
 			},
 		},
 		{
 			Config: &BlockDevice{
-				DeviceName:         "/dev/sdb",
-				VolumeType:         "io1",
-				VolumeSize:         8,
+				DeviceName:         testDeviceName,
+				VolumeType:         VolumeTypeIo1,
+				VolumeSize:         testVolumeSize,
 				DeleteOnVMDeletion: true,
-				IOPS:               1000,
+				IOPS:               testIOPS,
 			},
 
 			Result: numspot.BlockDeviceMappingImage{
-				DeviceName: ptrTo("/dev/sdb"),
+				DeviceName: ptrTo(testDeviceName),
 				Bsu: &numspot.BsuToCreate{
-					VolumeType:         ptrTo("io1"),
-					VolumeSize:         ptrTo(8),
+					VolumeType:         ptrTo(VolumeTypeIo1),
+					VolumeSize:         ptrTo(testVolumeSize),
 					DeleteOnVmDeletion: ptrTo(true),
-					Iops:               ptrTo(1000),
+					Iops:               ptrTo(testIOPS),
 				},
 			},
 		},
 		{
 			Config: &BlockDevice{
-				DeviceName:         "/dev/sdb",
-				VolumeType:         "gp2",
-				VolumeSize:         8,
+				DeviceName:         testDeviceName,
+				VolumeType:         VolumeTypeGp2,
+				VolumeSize:         testVolumeSize,
 				DeleteOnVMDeletion: true,
 			},
 
 			Result: numspot.BlockDeviceMappingImage{
-				DeviceName: ptrTo("/dev/sdb"),
+				DeviceName: ptrTo(testDeviceName),
 				Bsu: &numspot.BsuToCreate{
-					VolumeType:         ptrTo("gp2"),
-					VolumeSize:         ptrTo(8),
-					DeleteOnVmDeletion: ptrTo(true),
-				},
-			},
-		},
-		{
-			Config: &BlockDevice{
-				DeviceName:         "/dev/sdb",
-				VolumeType:         "gp2",
-				VolumeSize:         8,
-				DeleteOnVMDeletion: true,
-			},
-
-			Result: numspot.BlockDeviceMappingImage{
-				DeviceName: ptrTo("/dev/sdb"),
-				Bsu: &numspot.BsuToCreate{
-					VolumeType:         ptrTo("gp2"),
-					VolumeSize:         ptrTo(8),
+					VolumeType:         ptrTo(VolumeTypeGp2),
+					VolumeSize:         ptrTo(testVolumeSize),
 					DeleteOnVmDeletion: ptrTo(true),
 				},
 			},
 		},
 		{
 			Config: &BlockDevice{
-				DeviceName:         "/dev/sdb",
-				VolumeType:         "standard",
+				DeviceName:         testDeviceName,
+				VolumeType:         VolumeTypeGp2,
+				VolumeSize:         testVolumeSize,
 				DeleteOnVMDeletion: true,
 			},
 
 			Result: numspot.BlockDeviceMappingImage{
-				DeviceName: ptrTo("/dev/sdb"),
+				DeviceName: ptrTo(testDeviceName),
 				Bsu: &numspot.BsuToCreate{
-					VolumeType:         ptrTo("standard"),
+					VolumeType:         ptrTo(VolumeTypeGp2),
+					VolumeSize:         ptrTo(testVolumeSize),
+					DeleteOnVmDeletion: ptrTo(true),
+				},
+			},
+		},
+		{
+			Config: &BlockDevice{
+				DeviceName:         testDeviceName,
+				VolumeType:         VolumeTypeStandard,
+				DeleteOnVMDeletion: true,
+			},
+
+			Result: numspot.BlockDeviceMappingImage{
+				DeviceName: ptrTo(testDeviceName),
+				Bsu: &numspot.BsuToCreate{
+					VolumeType:         ptrTo(VolumeTypeStandard),
 					DeleteOnVmDeletion: ptrTo(true),
 				},
 			},

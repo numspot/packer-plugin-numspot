@@ -56,7 +56,7 @@ func (d *Datasource) Configure(raws ...interface{}) error {
 	}
 
 	if errs != nil && len(errs.Errors) > 0 {
-		return errs
+		return fmt.Errorf("preparing image datasource config: %w", errs)
 	}
 	return nil
 }

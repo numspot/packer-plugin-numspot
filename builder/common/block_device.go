@@ -3,7 +3,7 @@ package common
 import (
 	"fmt"
 
-	"github.com/aws/aws-sdk-go/aws"
+	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/hashicorp/packer-plugin-sdk/template/interpolate"
 
 	"github.com/numspot/numspot-plugin-packer/numspot"
@@ -63,7 +63,7 @@ func setBsuToCreate(blockDevice *BlockDevice) *numspot.BsuToCreate {
 	if volSize := int(blockDevice.VolumeSize); volSize > 0 {
 		bsu.VolumeSize = &volSize
 	}
-	if blockDevice.VolumeType == "io1" {
+	if blockDevice.VolumeType == VolumeTypeIo1 {
 		bsu.Iops = &blockDevice.IOPS
 	}
 	if snapID := blockDevice.SnapshotID; snapID != "" {

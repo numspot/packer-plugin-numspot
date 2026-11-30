@@ -12,6 +12,9 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// providerNameNumspot is the provider name reported to the HCP Packer registry.
+const providerNameNumspot = "numspot"
+
 // Artifact represents the result of a build.
 type Artifact struct {
 	Images         map[string]string
@@ -134,7 +137,7 @@ func (a *Artifact) stateHCPPackerRegistryMetadata() interface{} {
 		image := registryimage.Image{
 			ImageID:        imageId,
 			ProviderRegion: region,
-			ProviderName:   "numspot",
+			ProviderName:   providerNameNumspot,
 		}
 		return &image, nil
 	}

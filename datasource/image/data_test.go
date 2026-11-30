@@ -8,6 +8,8 @@ import (
 	numspotcommon "github.com/numspot/numspot-plugin-packer/builder/common"
 )
 
+const filterKeyName = "name"
+
 func TestConfigure_FiltersAndOwnersEmpty(t *testing.T) {
 	ds := Datasource{
 		config: Config{
@@ -24,7 +26,7 @@ func TestConfigure_FiltersSetNoOwnerRequired(t *testing.T) {
 		config: Config{
 			ImageFilterOptions: numspotcommon.ImageFilterOptions{
 				NameValueFilter: config.NameValueFilter{
-					Filters: map[string]string{"name": "ubuntu-22.04"},
+					Filters: map[string]string{filterKeyName: "ubuntu-22.04"},
 				},
 			},
 		},
@@ -41,7 +43,7 @@ func TestConfigure_Valid(t *testing.T) {
 		config: Config{
 			ImageFilterOptions: numspotcommon.ImageFilterOptions{
 				NameValueFilter: config.NameValueFilter{
-					Filters: map[string]string{"name": "ubuntu-22.04"},
+					Filters: map[string]string{filterKeyName: "ubuntu-22.04"},
 				},
 				MostRecent: true,
 			},
@@ -61,7 +63,7 @@ func TestConfigure_MostRecentDefault(t *testing.T) {
 		config: Config{
 			ImageFilterOptions: numspotcommon.ImageFilterOptions{
 				NameValueFilter: config.NameValueFilter{
-					Filters: map[string]string{"name": "ubuntu-*"},
+					Filters: map[string]string{filterKeyName: "ubuntu-*"},
 				},
 				Owners: []string{"acme"},
 			},

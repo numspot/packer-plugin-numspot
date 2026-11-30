@@ -114,7 +114,7 @@ func (s *StepNetworkInfo) Run(
 		if vpc.Id != nil {
 			s.NetID = *vpc.Id
 		}
-		ui.Message(fmt.Sprintf("Found VPC Id: %s", s.NetID))
+		ui.Say(fmt.Sprintf("Found VPC Id: %s", s.NetID))
 	}
 
 	// Subnet
@@ -172,7 +172,7 @@ func (s *StepNetworkInfo) Run(
 		if subnet.Id != nil {
 			s.SubnetID = *subnet.Id
 		}
-		ui.Message(fmt.Sprintf("Found Subnet Id: %s", s.SubnetID))
+		ui.Say(fmt.Sprintf("Found Subnet Id: %s", s.SubnetID))
 	}
 
 	// Try to find AvailabilityZone and VPC Id from Subnet if they are not yet found/given

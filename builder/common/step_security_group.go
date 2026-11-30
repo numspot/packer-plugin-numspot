@@ -114,7 +114,7 @@ func (s *StepSecurityGroup) Run( //nolint:gocyclo // three mutually exclusive pa
 			}
 		}
 
-		ui.Message(fmt.Sprintf("Found Security Group(s): %s", strings.Join(securityGroupIds, ", ")))
+		ui.Say(fmt.Sprintf("Found Security Group(s): %s", strings.Join(securityGroupIds, ", ")))
 		state.Put("securityGroupIds", securityGroupIds)
 		return multistep.ActionContinue
 	}

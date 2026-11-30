@@ -10,7 +10,15 @@ import (
 	"github.com/mitchellh/mapstructure"
 )
 
-const testImageID = "foo"
+const (
+	testImageID = "foo"
+
+	testWestImageID = "bar"
+	regionEast      = "east"
+	regionWest      = "west"
+
+	testSourceImageID = "ami-12345"
+)
 
 func TestArtifact_Impl(_ *testing.T) {
 	var _ packersdk.Artifact = new(Artifact)
@@ -20,8 +28,8 @@ func TestArtifactId(t *testing.T) {
 	expected := `east:foo,west:bar`
 
 	images := make(map[string]string)
-	images["east"] = testImageID
-	images["west"] = "bar"
+	images[regionEast] = testImageID
+	images[regionWest] = testWestImageID
 
 	a := &Artifact{
 		Images: images,
@@ -36,8 +44,8 @@ func TestArtifactId(t *testing.T) {
 func TestArtifactState_atlasMetadata(t *testing.T) {
 	a := &Artifact{
 		Images: map[string]string{
-			"east": testImageID,
-			"west": "bar",
+			regionEast: testImageID,
+			regionWest: testWestImageID,
 		},
 	}
 
@@ -58,8 +66,8 @@ west: bar
 `
 
 	images := make(map[string]string)
-	images["east"] = testImageID
-	images["west"] = "bar"
+	images[regionEast] = testImageID
+	images[regionWest] = testWestImageID
 
 	a := &Artifact{Images: images}
 	result := a.String()
@@ -94,11 +102,11 @@ func TestArtifactState(t *testing.T) {
 func TestArtifactState_hcpPackerRegistryMetadata(t *testing.T) {
 	artifact := &Artifact{
 		Images: map[string]string{
-			"east": testImageID,
-			"west": "bar",
+			regionEast: testImageID,
+			regionWest: testWestImageID,
 		},
 		StateData: map[string]interface{}{
-			"generated_data": map[string]interface{}{"SourceImage": "ami-12345"},
+			"generated_data": map[string]interface{}{"SourceImage": testSourceImageID},
 		},
 	}
 
@@ -123,15 +131,15 @@ func TestArtifactState_hcpPackerRegistryMetadata(t *testing.T) {
 	expected := []registryimage.Image{
 		{
 			ImageID:        testImageID,
-			ProviderName:   "numspot",
-			ProviderRegion: "east",
-			SourceImageID:  "ami-12345",
+			ProviderName:   providerNameNumspot,
+			ProviderRegion: regionEast,
+			SourceImageID:  testSourceImageID,
 		},
 		{
-			ImageID:        "bar",
-			ProviderName:   "numspot",
-			ProviderRegion: "west",
-			SourceImageID:  "ami-12345",
+			ImageID:        testWestImageID,
+			ProviderName:   providerNameNumspot,
+			ProviderRegion: regionWest,
+			SourceImageID:  testSourceImageID,
 		},
 	}
 

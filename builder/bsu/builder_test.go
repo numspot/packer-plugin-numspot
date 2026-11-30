@@ -6,15 +6,33 @@ import (
 	packersdk "github.com/hashicorp/packer-plugin-sdk/packer"
 )
 
+const (
+	testClientID     = "af727e6f-a900-41f0-b83e-b5614f9ac00a"
+	testClientSecret = "test-secret"
+	testSpaceID      = "0b916605-fee3-4aa4-9da1-851604a5f215"
+	testSourceImage  = "foo"
+	testVMType       = "foo"
+	testSSHUsername  = "root"
+	testImageName    = "foo"
+
+	keyClientID     = "client_id"
+	keyClientSecret = "client_secret"
+	keySpaceID      = "space_id"
+	keySourceImage  = "source_image"
+	keyVMType       = "vm_type"
+	keySSHUsername  = "ssh_username"
+	keyImageName    = "image_name"
+)
+
 func testConfig() map[string]interface{} {
 	return map[string]interface{}{
-		"client_id":     "af727e6f-a900-41f0-b83e-b5614f9ac00a",
-		"client_secret": "test-secret",
-		"space_id":      "0b916605-fee3-4aa4-9da1-851604a5f215",
-		"source_image":  "foo",
-		"vm_type":       "foo",
-		"ssh_username":  "root",
-		"image_name":    "foo",
+		keyClientID:     testClientID,
+		keyClientSecret: testClientSecret,
+		keySpaceID:      testSpaceID,
+		keySourceImage:  testSourceImage,
+		keyVMType:       testVMType,
+		keySSHUsername:  testSSHUsername,
+		keyImageName:    testImageName,
 	}
 }
 
@@ -28,7 +46,7 @@ func TestBuilder_ImplementsBuilder(t *testing.T) {
 func TestBuilder_Prepare_BadType(t *testing.T) {
 	b := &Builder{}
 	c := map[string]interface{}{
-		"client_id": []string{},
+		keyClientID: []string{},
 	}
 
 	_, warnings, err := b.Prepare(c)
@@ -44,7 +62,7 @@ func TestBuilderPrepare_ImageName(t *testing.T) {
 	var b Builder
 	config := testConfig()
 
-	config["image_name"] = "foo"
+	config[keyImageName] = testImageName
 	_, warnings, err := b.Prepare(config)
 	if len(warnings) > 0 {
 		t.Fatalf("bad: %#v", warnings)
@@ -53,7 +71,7 @@ func TestBuilderPrepare_ImageName(t *testing.T) {
 		t.Fatalf("should not have error: %s", err)
 	}
 
-	config["image_name"] = "foo {{"
+	config[keyImageName] = "foo {{"
 	b = Builder{}
 	_, warnings, err = b.Prepare(config)
 	if len(warnings) > 0 {
@@ -63,7 +81,7 @@ func TestBuilderPrepare_ImageName(t *testing.T) {
 		t.Fatal("should have error")
 	}
 
-	delete(config, "image_name")
+	delete(config, keyImageName)
 	b = Builder{}
 	_, warnings, err = b.Prepare(config)
 	if len(warnings) > 0 {
