@@ -1,0 +1,7 @@
+title = "packer-plugin-numspot gitleaks config"
+
+[extend]
+useDefault = true
+
+# No allowlist entries yet: add them case by case, each with a description
+# explaining the exception (same rule as longue-vue: no undocumented waivers).

@@ -1,0 +1,5 @@
+# Repo owner — to be completed with the GitHub account or GitHub team of the
+# designated maintainer, then enforced in branch protection:
+# Settings > Branches > main > Require review from Code Owners.
+# Until then this file is intentionally inert (all rules commented).
+# * @numspot/<maintainer-account-or-team>
